@@ -7,6 +7,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
 
 <style>
@@ -216,6 +217,7 @@ h1{
   font-size:.95rem;
   backdrop-filter:blur(16px);
   z-index:20;
+  pointer-events:none;
 }
 
 .n1{left:20px;top:150px}
@@ -1023,16 +1025,27 @@ h1{
   }
 
   .note{
-    position:relative;
-    left:auto;
-    right:auto;
-    top:auto;
-    bottom:auto;
-    max-width:100%;
-    margin:10px 0;
-    font-size:.84rem;
-    z-index:2;
+    position:fixed;
+    max-width:150px;
+    padding:10px 12px;
+    border-radius:18px;
+    font-size:.68rem;
+    line-height:1.35;
+    z-index:15;
+    opacity:.92;
+    background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,240,248,.58));
+    border:1px solid rgba(255,255,255,.76);
+    box-shadow:0 10px 28px rgba(255,90,160,.12);
+    backdrop-filter:blur(14px);
+    pointer-events:none;
   }
+
+  .n1{left:8px;top:145px}
+  .n2{right:8px;top:230px}
+  .n3{left:8px;top:390px}
+  .n4{right:8px;top:520px}
+  .n5{left:8px;bottom:120px}
+  .n6{right:8px;bottom:70px}
 
   .section-head{
     flex-direction:column;
@@ -1063,8 +1076,75 @@ h1{
     max-width:320px;
   }
 
+  /* ORDEM DA RECEITA NO CELULAR */
+  .cake-game-card{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .cake-game-card h2{
+    order:1;
+  }
+
+  .cake-subtitle{
+    order:2;
+  }
+
   .recipe-area{
+    order:3;
     min-height:280px;
+  }
+
+  .mix-button{
+    order:4;
+  }
+
+  .recipe-buttons{
+    order:5;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-top:8px;
+    margin-bottom:18px;
+  }
+
+  .recipe-buttons::before{
+    content:"Ingredientes";
+    grid-column:1 / -1;
+    display:block;
+    margin-bottom:4px;
+    color:#ff4f9c;
+    font-weight:900;
+    font-size:1rem;
+    text-align:left;
+  }
+
+  .recipe-list{
+    order:6;
+    grid-template-columns:1fr;
+    margin-top:4px;
+  }
+
+  .recipe-list::before{
+    content:"Instruções da receita";
+    display:block;
+    margin-bottom:10px;
+    color:#ff4f9c;
+    font-weight:900;
+    font-size:1rem;
+    text-align:left;
+  }
+
+  .password-box{
+    order:7;
+  }
+
+  .cake-message{
+    order:8;
+  }
+
+  .cake-game-card > button:last-child{
+    order:9;
   }
 
   .recipe-bowl{
@@ -1095,16 +1175,6 @@ h1{
     width:155px;
     height:88px;
     top:42px;
-  }
-
-  .recipe-list{
-    grid-template-columns:1fr;
-  }
-
-  .recipe-buttons{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:9px;
   }
 
   .recipe-buttons button{
@@ -1154,6 +1224,22 @@ h1{
   .chest{
     transform:scale(.74);
     margin:-22px auto -10px;
+  }
+
+  .note{
+    max-width:125px;
+    font-size:.62rem;
+    padding:9px 10px;
+  }
+
+  .n1{left:6px;top:135px}
+  .n2{right:6px;top:215px}
+  .n3{left:6px;top:360px}
+  .n4{right:6px;top:480px}
+
+  .n5,
+  .n6{
+    display:none;
   }
 }
 </style>
