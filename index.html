@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>catbirthdaypeuu</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,9 +17,10 @@
 }
 
 :root{
-  --pink-7:#ff4f9c;
+  --pink:#ff4f9c;
+  --pink-soft:#ffd9ea;
   --text:#6b3150;
-  --text-soft:#8f5471;
+  --soft:#8f5471;
   --shadow:0 18px 40px rgba(221,110,166,.14);
   --glow:0 20px 60px rgba(255,118,176,.16);
 }
@@ -35,8 +36,7 @@ body{
   background:
     radial-gradient(circle at 12% 8%, rgba(255,190,222,.75), transparent 26%),
     radial-gradient(circle at 85% 12%, rgba(255,230,244,.95), transparent 28%),
-    radial-gradient(circle at 50% 100%, rgba(255,180,215,.45), transparent 35%),
-    linear-gradient(180deg, #fffafd 0%, #fff2f8 24%, #ffe8f3 58%, #ffd9ea 100%);
+    linear-gradient(180deg,#fffafd 0%,#fff2f8 35%,#ffd9ea 100%);
 }
 
 body::before{
@@ -48,29 +48,6 @@ body::before{
   opacity:.32;
   z-index:-2;
   pointer-events:none;
-}
-
-.sparkle{
-  position:fixed;
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  background:white;
-  box-shadow:0 0 18px rgba(255,255,255,.95);
-  opacity:.75;
-  animation:blink 3s infinite ease-in-out;
-  z-index:1;
-  pointer-events:none;
-}
-
-.sp1{top:140px;left:50px}
-.sp2{top:250px;right:120px}
-.sp3{top:700px;left:110px}
-.sp4{top:1180px;right:170px}
-.sp5{top:1600px;left:190px}
-
-@keyframes blink{
-  50%{transform:scale(1.5);opacity:.35}
 }
 
 header{
@@ -85,20 +62,16 @@ header{
   justify-content:space-between;
   align-items:center;
   gap:16px;
-  background:linear-gradient(180deg, rgba(255,255,255,.68), rgba(255,255,255,.44));
-  border:1px solid rgba(255,255,255,.72);
-  box-shadow:0 12px 34px rgba(239,146,190,.14), inset 0 1px 0 rgba(255,255,255,.85);
+  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.45));
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:var(--shadow), inset 0 1px 0 white;
   backdrop-filter:blur(24px) saturate(130%);
-  -webkit-backdrop-filter:blur(24px) saturate(130%);
 }
 
 .brand{
-  color:var(--pink-7);
+  color:var(--pink);
   font-weight:900;
   white-space:nowrap;
-  display:flex;
-  align-items:center;
-  gap:8px;
 }
 
 nav{
@@ -118,38 +91,16 @@ button{
   font-weight:900;
   font-size:.84rem;
   transition:.25s ease;
-  color:var(--pink-7);
-  background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,225,240,.52));
-  border:1px solid rgba(255,255,255,.76);
-  box-shadow:0 12px 28px rgba(228,128,177,.12), inset 0 1px 0 rgba(255,255,255,.9);
+  color:var(--pink);
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,225,240,.52));
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 12px 28px rgba(228,128,177,.12), inset 0 1px 0 white;
   backdrop-filter:blur(14px);
 }
 
-nav a:hover,
-button:hover{
+button:hover,
+nav a:hover{
   transform:translateY(-3px);
-  box-shadow:0 16px 34px rgba(228,128,177,.18), 0 0 0 1px rgba(255,255,255,.45) inset;
-}
-
-.pink-btn,
-.glass-btn,
-.btn-yes,
-.btn-no,
-.btn-num,
-.top-num{
-  background:linear-gradient(180deg, rgba(255,255,255,.66), rgba(255,170,213,.26));
-  color:var(--pink-7);
-  border:1px solid rgba(255,255,255,.76);
-  box-shadow:0 14px 34px rgba(233,126,176,.14), inset 0 1px 0 rgba(255,255,255,.9);
-  backdrop-filter:blur(20px) saturate(130%);
-  -webkit-backdrop-filter:blur(20px) saturate(130%);
-}
-
-.top-num{
-  position:fixed;
-  top:82px;
-  right:26px;
-  z-index:110;
 }
 
 main{
@@ -172,17 +123,15 @@ section{
 
 .tag{
   display:inline-flex;
-  align-items:center;
-  gap:8px;
   padding:10px 16px;
   border-radius:999px;
   color:#ba4e84;
   font-weight:900;
   font-size:.83rem;
   margin-bottom:20px;
-  background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.48));
+  background:rgba(255,255,255,.72);
   border:1px solid rgba(255,255,255,.76);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
+  box-shadow:var(--shadow);
   backdrop-filter:blur(18px);
 }
 
@@ -190,21 +139,21 @@ h1{
   font-size:clamp(4rem,10vw,8rem);
   line-height:.92;
   letter-spacing:-3px;
-  color:var(--pink-7);
+  color:var(--pink);
   margin-bottom:14px;
-  text-shadow:0 8px 24px rgba(255,105,170,.12);
 }
 
 .hero p{
   font-size:1.13rem;
   font-weight:800;
-  color:var(--text-soft);
+  color:var(--soft);
   line-height:1.75;
   max-width:540px;
   margin-bottom:22px;
 }
 
-.hero-actions{
+.hero-actions,
+.button-row{
   display:flex;
   flex-wrap:wrap;
   gap:12px;
@@ -212,15 +161,14 @@ h1{
 
 .polaroid{
   max-width:490px;
-  margin-inline:auto;
+  margin:auto;
   padding:18px 18px 56px;
-  background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.7));
-  border-radius:18px;
-  box-shadow:var(--glow), inset 0 1px 0 rgba(255,255,255,.9);
+  background:rgba(255,255,255,.88);
+  border-radius:20px;
+  box-shadow:var(--glow);
   position:relative;
   transform:rotate(3deg);
   border:1px solid rgba(255,255,255,.78);
-  backdrop-filter:blur(16px);
 }
 
 .polaroid::before{
@@ -259,9 +207,9 @@ h1{
   max-width:230px;
   padding:16px 18px;
   border-radius:24px;
-  background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.56));
+  background:rgba(255,255,255,.78);
   border:1px solid rgba(255,255,255,.74);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.92);
+  box-shadow:var(--shadow);
   color:#94496f;
   font-weight:800;
   line-height:1.45;
@@ -277,6 +225,13 @@ h1{
 .n5{left:18px;bottom:130px}
 .n6{right:18px;bottom:180px}
 
+.top-num{
+  position:fixed;
+  top:82px;
+  right:26px;
+  z-index:110;
+}
+
 .section-head{
   display:flex;
   justify-content:space-between;
@@ -287,7 +242,7 @@ h1{
 
 .section-head h2{
   font-size:clamp(2.3rem,6vw,3.7rem);
-  color:var(--pink-7);
+  color:var(--pink);
   letter-spacing:-2px;
 }
 
@@ -309,10 +264,9 @@ h1{
   min-height:260px;
   overflow:hidden;
   border-radius:24px;
-  background:linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.54));
+  background:rgba(255,255,255,.8);
   border:1px solid rgba(255,255,255,.76);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.92);
-  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);
 }
 
 .photo img{
@@ -329,27 +283,29 @@ h1{
   align-items:start;
 }
 
-.card{
+.card,
+.cake-game-card{
   padding:28px;
   border-radius:28px;
   position:relative;
   overflow:hidden;
-  background:linear-gradient(180deg, rgba(255,255,255,.74), rgba(255,255,255,.48));
-  border:1px solid rgba(255,255,255,.76);
-  box-shadow:var(--glow), inset 0 1px 0 rgba(255,255,255,.92);
-  backdrop-filter:blur(22px) saturate(125%);
-  -webkit-backdrop-filter:blur(22px) saturate(125%);
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.52));
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:var(--glow), inset 0 1px 0 white;
+  backdrop-filter:blur(24px) saturate(130%);
 }
 
-.card h3{
+.card h3,
+.cake-game-card h2{
   font-size:clamp(2rem,5vw,3rem);
-  color:var(--pink-7);
+  color:var(--pink);
   margin-bottom:12px;
   letter-spacing:-1.5px;
 }
 
-.card p{
-  color:var(--text-soft);
+.card p,
+.cake-subtitle{
+  color:var(--soft);
   line-height:1.7;
   font-weight:800;
   margin-bottom:14px;
@@ -365,30 +321,20 @@ h1{
 .cat-place{
   display:flex;
   justify-content:center;
-  align-items:center;
 }
 
 .cat-place img{
   width:min(150px,100%);
   image-rendering:pixelated;
-  filter:drop-shadow(0 12px 18px rgba(255,115,180,.18));
-}
-
-.button-row{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
 }
 
 .envelope-stage{
   text-align:center;
-  padding:10px 0 4px;
 }
 
 .envelope-wrap{
   width:min(420px,100%);
   margin:0 auto 14px;
-  position:relative;
   cursor:pointer;
   transition:.28s;
 }
@@ -401,17 +347,15 @@ h1{
   width:100%;
   aspect-ratio:1.35/1;
   position:relative;
-  filter:drop-shadow(0 14px 22px rgba(255,118,176,.12));
 }
 
 .env-body{
   position:absolute;
   inset:0;
-  background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,230,243,.95));
+  background:#fff4fa;
   border-radius:18px;
   overflow:hidden;
   border:1px solid rgba(255,255,255,.86);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.94);
 }
 
 .env-paper{
@@ -422,7 +366,6 @@ h1{
   bottom:20%;
   background:#fff;
   border-radius:12px;
-  z-index:0;
   transition:.55s ease;
 }
 
@@ -436,19 +379,16 @@ h1{
 .env-top{
   position:absolute;
   background:#fff1f8;
-  z-index:1;
 }
 
 .env-left{
   inset:0;
   clip-path:polygon(0 0,0 100%,54% 50%);
-  border-radius:18px;
 }
 
 .env-right{
   inset:0;
   clip-path:polygon(100% 0,46% 50%,100% 100%);
-  border-radius:18px;
 }
 
 .env-bottom{
@@ -462,7 +402,7 @@ h1{
   clip-path:polygon(0 0,50% 52%,100% 0);
   background:#fff6fb;
   transform-origin:top;
-  transition:.65s cubic-bezier(.18,.9,.2,1.15);
+  transition:.65s;
   z-index:3;
 }
 
@@ -478,30 +418,21 @@ h1{
   width:78px;
   height:78px;
   border-radius:50%;
-  background:linear-gradient(180deg, rgba(255,160,208,.95), rgba(255,113,180,.88));
-  border:4px solid rgba(255,255,255,.72);
-  z-index:4;
+  background:linear-gradient(180deg,#ffa0d0,#ff71b4);
   display:grid;
   place-items:center;
   color:#fff;
   font-size:1.85rem;
-  box-shadow:0 10px 18px rgba(230,123,176,.22);
-  transition:.45s ease;
-}
-
-.envelope-wrap.open .seal{
-  opacity:.3;
-  transform:translate(-50%,-50%) scale(.9);
+  z-index:4;
 }
 
 .envelope-caption{
   font-family:"Pacifico",cursive;
   color:#d75f98;
   font-size:2rem;
-  margin-top:2px;
 }
 
-/* RECEITA DO BOLO */
+/* RECEITA */
 .cake-game-section{
   width:100%;
   padding:50px 0;
@@ -512,31 +443,7 @@ h1{
 .cake-game-card{
   width:100%;
   max-width:920px;
-  padding:34px;
-  border-radius:36px;
-  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.52));
-  backdrop-filter:blur(24px) saturate(130%);
-  -webkit-backdrop-filter:blur(24px) saturate(130%);
-  border:1px solid rgba(255,255,255,.78);
-  box-shadow:0 25px 70px rgba(255,80,170,.18), inset 0 1px 0 rgba(255,255,255,.92);
   text-align:center;
-  color:#8a1c5c;
-  position:relative;
-  overflow:hidden;
-}
-
-.cake-game-card h2{
-  font-size:clamp(2.1rem,5vw,3.6rem);
-  margin-bottom:8px;
-  color:#ff4e9d;
-  letter-spacing:-1.5px;
-}
-
-.cake-subtitle{
-  font-size:1rem;
-  margin-bottom:25px;
-  color:#8a4b68;
-  font-weight:800;
 }
 
 .recipe-area{
@@ -552,9 +459,9 @@ h1{
   width:280px;
   height:210px;
   border-radius:40px 40px 90px 90px;
-  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,190,225,.78));
+  background:linear-gradient(180deg,#fff,#ffc0df);
   border:1px solid rgba(255,255,255,.85);
-  box-shadow:0 22px 60px rgba(255,105,170,.16), inset 0 1px 0 rgba(255,255,255,.95);
+  box-shadow:0 22px 60px rgba(255,105,170,.16), inset 0 1px 0 white;
   position:relative;
   display:flex;
   justify-content:center;
@@ -575,7 +482,6 @@ h1{
 .bowl-content{
   font-size:4rem;
   z-index:2;
-  transition:.35s ease;
 }
 
 .recipe-bowl.mix .bowl-content{
@@ -596,7 +502,6 @@ h1{
   font-size:2.2rem;
   opacity:0;
   transform:rotate(-20deg);
-  transition:.25s ease;
   z-index:4;
 }
 
@@ -621,17 +526,10 @@ h1{
 .mix-button{
   margin:0 auto 18px;
   display:inline-flex;
-  align-items:center;
   justify-content:center;
   gap:8px;
   border-radius:999px;
   padding:13px 22px;
-  font-weight:900;
-  color:#ff4f9c;
-  background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,190,225,.36));
-  border:1px solid rgba(255,255,255,.78);
-  box-shadow:0 12px 28px rgba(255,90,160,.14), inset 0 1px 0 rgba(255,255,255,.95);
-  backdrop-filter:blur(16px);
 }
 
 .mix-button:disabled{
@@ -663,9 +561,7 @@ h1{
   height:34px;
   margin:0 auto;
   border-radius:22px 22px 8px 8px;
-  background:linear-gradient(180deg, #ffffff, #ffd8eb);
-  border:2px solid rgba(255,255,255,.8);
-  box-shadow:0 10px 24px rgba(255,100,170,.12);
+  background:linear-gradient(180deg,#fff,#ffd8eb);
 }
 
 .oven-body{
@@ -673,9 +569,9 @@ h1{
   height:215px;
   margin:0 auto;
   border-radius:34px;
-  background:linear-gradient(180deg, #fff7fb, #ffb8d8);
+  background:linear-gradient(180deg,#fff7fb,#ffb8d8);
   border:3px solid rgba(255,255,255,.8);
-  box-shadow:0 22px 50px rgba(255,105,170,.2), inset 0 1px 0 rgba(255,255,255,.95);
+  box-shadow:0 22px 50px rgba(255,105,170,.2);
   position:relative;
   overflow:hidden;
 }
@@ -684,7 +580,7 @@ h1{
   position:absolute;
   inset:18px;
   border-radius:28px;
-  background:radial-gradient(circle at center, rgba(255,220,120,.32), transparent 62%);
+  background:radial-gradient(circle,rgba(255,220,120,.32),transparent 62%);
   animation:ovenGlow 1s infinite alternate;
 }
 
@@ -701,28 +597,12 @@ h1{
   width:190px;
   height:105px;
   border-radius:24px;
-  background:linear-gradient(180deg, rgba(255,210,130,.8), rgba(255,130,180,.45));
+  background:linear-gradient(180deg,rgba(255,210,130,.8),rgba(255,130,180,.45));
   border:3px solid rgba(255,255,255,.78);
   display:flex;
   align-items:center;
   justify-content:center;
   gap:18px;
-  overflow:hidden;
-}
-
-.oven-window::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    radial-gradient(circle at 30% 50%, rgba(255,255,255,.5), transparent 18%),
-    radial-gradient(circle at 70% 50%, rgba(255,255,255,.35), transparent 20%);
-  animation:heatWave 1.2s ease-in-out infinite alternate;
-}
-
-@keyframes heatWave{
-  from{transform:translateY(4px);opacity:.55}
-  to{transform:translateY(-4px);opacity:1}
 }
 
 .oven-fire{
@@ -731,15 +611,15 @@ h1{
   z-index:2;
 }
 
-@keyframes fireDance{
-  from{transform:scale(.9) rotate(-4deg)}
-  to{transform:scale(1.15) rotate(4deg)}
-}
-
 .oven-cake{
   font-size:2.3rem;
   z-index:2;
   animation:cakeBake 1s infinite alternate;
+}
+
+@keyframes fireDance{
+  from{transform:scale(.9) rotate(-4deg)}
+  to{transform:scale(1.15) rotate(4deg)}
 }
 
 @keyframes cakeBake{
@@ -760,14 +640,13 @@ h1{
   width:20px;
   height:20px;
   border-radius:50%;
-  background:linear-gradient(180deg, #fff, #ffc3dd);
-  border:2px solid rgba(255,255,255,.8);
+  background:linear-gradient(180deg,#fff,#ffc3dd);
 }
 
 .oven-text{
   margin-top:12px;
   font-weight:900;
-  color:#ff4e9d;
+  color:var(--pink);
   font-size:1.1rem;
   animation:bakeText 1s infinite alternate;
 }
@@ -781,10 +660,6 @@ h1{
   display:none;
 }
 
-.recipe-area.baking .cake-final-gif{
-  display:none;
-}
-
 .recipe-area.finished .oven{
   display:none;
 }
@@ -793,7 +668,6 @@ h1{
   display:none;
   width:min(320px,80vw);
   image-rendering:pixelated;
-  image-rendering:crisp-edges;
   filter:drop-shadow(0 18px 28px rgba(255,90,160,.24));
   animation:cakeReveal .8s ease forwards;
 }
@@ -823,7 +697,7 @@ h1{
 .recipe-step{
   padding:12px 14px;
   border-radius:18px;
-  background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,220,240,.32));
+  background:rgba(255,255,255,.58);
   border:1px solid rgba(255,255,255,.7);
   color:#9a4c70;
   font-weight:900;
@@ -834,8 +708,7 @@ h1{
 
 .recipe-step.active{
   opacity:1;
-  color:#ff4e9d;
-  box-shadow:0 10px 24px rgba(255,105,170,.12);
+  color:var(--pink);
 }
 
 .recipe-step.done{
@@ -844,7 +717,6 @@ h1{
   color:white;
 }
 
-.cake-buttons,
 .recipe-buttons{
   display:flex;
   flex-wrap:wrap;
@@ -853,85 +725,39 @@ h1{
   margin:25px 0;
 }
 
-.cake-buttons button,
-.reset-cake{
-  border:1px solid rgba(255,255,255,.72);
-  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,190,225,.32));
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  color:#c14f84;
-  padding:12px 16px;
-  border-radius:18px;
-  cursor:pointer;
-  font-weight:900;
-  box-shadow:0 8px 20px rgba(255,47,157,.14), inset 0 1px 0 rgba(255,255,255,.9);
-  transition:.25s;
-}
-
-.cake-buttons button:hover,
-.reset-cake:hover{
-  transform:translateY(-3px) scale(1.03);
-  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,210,232,.45));
-}
-
-.cake-buttons button:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-  transform:none;
-}
-
 .password-box{
   margin:25px auto;
   padding:18px;
   max-width:560px;
   border-radius:24px;
-  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.44));
-  border:1px solid rgba(255,255,255,.76);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.92);
-}
-
-.password-box p{
-  margin:0 0 8px;
-  font-weight:900;
-  color:#8a1c5c;
+  background:rgba(255,255,255,.7);
 }
 
 .revealed-password{
   font-size:28px;
   letter-spacing:8px;
   font-weight:900;
-  color:#ff4e9d;
-  text-shadow:0 2px 10px rgba(255,255,255,.8);
+  color:var(--pink);
 }
 
 .cake-message{
   min-height:30px;
   font-weight:900;
   font-size:18px;
-  color:#ff4e9d;
-}
-
-.reset-cake{
-  margin-top:10px;
+  color:var(--pink);
 }
 
 /* TESOURO */
 .password-progress{
-  margin:18px auto 18px;
-  width:min(700px,100%);
-  text-align:center;
+  margin:18px auto;
   padding:14px;
   border-radius:22px;
-  background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.58));
-  border:1px solid rgba(255,255,255,.82);
+  background:rgba(255,255,255,.78);
   color:#b54f82;
   font-weight:900;
-  letter-spacing:2px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95);
 }
 
 .treasure-card{
-  position:relative;
   text-align:center;
 }
 
@@ -940,7 +766,6 @@ h1{
   height:200px;
   margin:0 auto 18px;
   position:relative;
-  filter:drop-shadow(0 12px 18px rgba(255,118,176,.14));
 }
 
 .chest-glow{
@@ -950,7 +775,7 @@ h1{
   left:50%;
   bottom:-6px;
   transform:translateX(-50%);
-  background:radial-gradient(circle, rgba(255,160,208,.55), rgba(255,200,226,.18), transparent 72%);
+  background:radial-gradient(circle,rgba(255,160,208,.55),transparent 72%);
   filter:blur(16px);
 }
 
@@ -961,13 +786,11 @@ h1{
   right:18px;
   height:92px;
   border-radius:55px 55px 16px 16px;
-  background:linear-gradient(180deg, #ffb9d9 0%, #ff9dc9 50%, #ff87bc 100%);
+  background:linear-gradient(180deg,#ffb9d9,#ff87bc);
   border:6px solid rgba(255,255,255,.7);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
   transform-origin:bottom;
-  transition:.8s cubic-bezier(.18,.9,.2,1.15);
+  transition:.8s;
   z-index:3;
-  overflow:hidden;
 }
 
 .chest-base{
@@ -977,10 +800,8 @@ h1{
   bottom:0;
   height:120px;
   border-radius:16px 16px 28px 28px;
-  background:linear-gradient(180deg, #ffc8e0 0%, #ffacd1 45%, #ff94c3 100%);
+  background:linear-gradient(180deg,#ffc8e0,#ff94c3);
   border:6px solid rgba(255,255,255,.7);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
-  overflow:hidden;
 }
 
 .chest-lock{
@@ -991,20 +812,12 @@ h1{
   width:52px;
   height:48px;
   border-radius:12px;
-  background:linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,215,235,.8));
-  border:3px solid rgba(255,255,255,.72);
+  background:linear-gradient(180deg,#fff,#ffd7eb);
   z-index:5;
 }
 
 .chest.open .chest-lid{
   transform:rotateX(-82deg) translateY(-16px);
-}
-
-.password-label{
-  color:#984f74;
-  font-weight:900;
-  margin-bottom:10px;
-  font-size:.98rem;
 }
 
 .senha-area{
@@ -1020,31 +833,25 @@ h1{
   padding:14px 18px;
   border-radius:18px;
   border:1px solid rgba(255,255,255,.82);
-  background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.58));
+  background:rgba(255,255,255,.82);
   outline:none;
   text-align:center;
   font-size:1.05rem;
   font-weight:900;
   letter-spacing:3px;
   color:#95436b;
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.95);
-  text-transform:lowercase;
-  backdrop-filter:blur(14px);
 }
 
 .status{
   min-height:24px;
   color:#b04d7c;
   font-weight:900;
-  margin-bottom:8px;
 }
 
 .robux-reveal{
   opacity:0;
   transform:translateY(26px) scale(.88);
   transition:.55s ease;
-  pointer-events:none;
-  margin-top:10px;
 }
 
 .robux-reveal.show{
@@ -1055,21 +862,6 @@ h1{
 .robux-reveal h4{
   color:#ff5da6;
   font-size:2.5rem;
-  line-height:1;
-  text-shadow:0 0 18px rgba(255,109,173,.2);
-  margin-bottom:6px;
-}
-
-.birthday-box{
-  margin-top:18px;
-  padding-top:12px;
-  border-top:1px solid rgba(255,255,255,.5);
-}
-
-.birthday-box h4{
-  font-size:1.6rem;
-  color:var(--pink-7);
-  margin-bottom:8px;
 }
 
 .playlist iframe{
@@ -1084,7 +876,6 @@ h1{
   text-align:center;
   color:#ac6787;
   font-weight:900;
-  margin-top:18px;
 }
 
 .pop{
@@ -1093,7 +884,6 @@ h1{
   pointer-events:none;
   z-index:9999;
   animation:fall 3s linear forwards;
-  filter:drop-shadow(0 12px 12px rgba(0,0,0,.12));
 }
 
 .word{
@@ -1103,7 +893,6 @@ h1{
   font-weight:900;
   color:#ff5aa8;
   font-size:1.5rem;
-  text-shadow:0 0 16px rgba(255,90,168,.25);
   animation:up 2.4s ease-out forwards;
 }
 
@@ -1114,16 +903,13 @@ h1{
   top:50%;
   transform:translate(-50%,-50%);
   z-index:10001;
-  background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.72));
-  border:1px solid rgba(255,255,255,.82);
+  background:rgba(255,255,255,.9);
   border-radius:28px;
   padding:25px 36px;
-  box-shadow:0 18px 50px rgba(255,114,178,.16), inset 0 1px 0 rgba(255,255,255,.95);
   font-size:clamp(2rem,7vw,4.5rem);
-  color:var(--pink-7);
+  color:var(--pink);
   font-weight:900;
   text-align:center;
-  backdrop-filter:blur(24px);
 }
 
 .bigText.show{
@@ -1160,90 +946,220 @@ h1{
   100%{opacity:0;transform:translate(-50%,-50%) scale(.88)}
 }
 
-@media(max-width:980px){
-  .hero,
-  .duo{
-    grid-template-columns:1fr;
-  }
-
-  .mural{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .note{
-    position:relative;
-    inset:auto;
-    max-width:100%;
-    margin-top:12px;
-  }
-
-  .top-num{
-    right:16px;
-    bottom:16px;
-    top:auto;
-  }
-}
-
-@media(max-width:620px){
+/* CELULAR */
+@media(max-width:768px){
   header{
+    width:calc(100% - 20px);
+    margin:10px auto 0;
+    padding:12px;
     border-radius:24px;
     flex-direction:column;
     align-items:flex-start;
+    position:sticky;
+    top:8px;
   }
 
   nav{
-    justify-content:flex-start;
+    width:100%;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    scrollbar-width:none;
   }
 
-  .mural{
+  nav::-webkit-scrollbar{
+    display:none;
+  }
+
+  nav a{
+    white-space:nowrap;
+    font-size:.78rem;
+    padding:9px 13px;
+  }
+
+  .top-num{
+    right:12px;
+    bottom:14px;
+    top:auto;
+    z-index:999;
+  }
+
+  main{
+    width:calc(100% - 20px);
+    margin:28px auto 60px;
+  }
+
+  section{
+    margin-bottom:52px;
+  }
+
+  .hero,
+  .duo{
+    grid-template-columns:1fr;
+    min-height:auto;
+    gap:24px;
+  }
+
+  h1{
+    font-size:clamp(3.2rem,18vw,5.2rem);
+    letter-spacing:-2px;
+  }
+
+  .hero-actions,
+  .button-row,
+  .senha-area{
+    display:grid;
     grid-template-columns:1fr;
   }
 
-  .game-grid{
-    grid-template-columns:1fr;
-  }
-
+  .hero-actions button,
+  .button-row button,
   .senha-input{
     width:100%;
   }
 
+  .polaroid{
+    max-width:360px;
+    transform:rotate(1.5deg);
+  }
+
+  .note{
+    position:relative;
+    left:auto;
+    right:auto;
+    top:auto;
+    bottom:auto;
+    max-width:100%;
+    margin:10px 0;
+    font-size:.84rem;
+    z-index:2;
+  }
+
+  .section-head{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .mural{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .photo{
+    min-height:190px;
+  }
+
+  .card,
   .cake-game-card{
-    padding:22px;
+    padding:20px;
+    border-radius:24px;
+  }
+
+  .game-grid{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .envelope-wrap{
+    max-width:320px;
+  }
+
+  .recipe-area{
+    min-height:280px;
+  }
+
+  .recipe-bowl{
+    width:220px;
+    height:170px;
+  }
+
+  .bowl-content{
+    font-size:3.2rem;
+  }
+
+  .oven{
+    width:240px;
+    height:230px;
+  }
+
+  .oven-top{
+    width:190px;
+    height:30px;
+  }
+
+  .oven-body{
+    width:230px;
+    height:180px;
+  }
+
+  .oven-window{
+    width:155px;
+    height:88px;
+    top:42px;
   }
 
   .recipe-list{
     grid-template-columns:1fr;
   }
 
-  .recipe-bowl{
-    width:240px;
-    height:190px;
+  .recipe-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
   }
 
-  .oven{
-    transform:scale(.9);
-  }
-
-  .cake-buttons button{
-    font-size:13px;
-    padding:10px 12px;
+  .recipe-buttons button{
+    padding:11px 8px;
+    font-size:.78rem;
+    border-radius:15px;
   }
 
   .revealed-password{
-    font-size:21px;
-    letter-spacing:5px;
+    font-size:1.2rem;
+    letter-spacing:4px;
+  }
+
+  .chest{
+    transform:scale(.82);
+    margin:-12px auto 0;
+  }
+
+  .playlist iframe{
+    height:300px;
+  }
+
+  .bigText{
+    width:calc(100% - 34px);
+    padding:20px;
+    font-size:2rem;
+  }
+}
+
+@media(max-width:430px){
+  h1{
+    font-size:3.45rem;
+  }
+
+  .mural{
+    grid-template-columns:1fr;
+  }
+
+  .photo{
+    min-height:260px;
+  }
+
+  .recipe-buttons{
+    grid-template-columns:1fr;
+  }
+
+  .chest{
+    transform:scale(.74);
+    margin:-22px auto -10px;
   }
 }
 </style>
 </head>
 
 <body>
-
-<div class="sparkle sp1"></div>
-<div class="sparkle sp2"></div>
-<div class="sparkle sp3"></div>
-<div class="sparkle sp4"></div>
-<div class="sparkle sp5"></div>
 
 <div class="bigText" id="bigText"></div>
 
@@ -1274,15 +1190,13 @@ h1{
 <section class="hero" id="inicio">
   <div>
     <div class="tag">💗 Pessoas que vêm para ficar não ocupam espaço, ocupam o coração.</div>
-
     <h1>Feliz aniversário, Peu</h1>
-
     <p>Um cantinho rosa, fofo e com visual glass Apple, cheio de carinho, gatinhos, Roblox, uma receita secreta e memórias especiais.</p>
 
     <div class="hero-actions">
-      <button class="pink-btn" onclick="document.querySelector('#fotos').scrollIntoView()">Ver fotos ✨</button>
-      <button class="glass-btn" onclick="document.querySelector('#jogar').scrollIntoView()">Quero jogar? 🎮</button>
-      <button class="glass-btn" id="rainBtn">Chuva de gatinhos 🐱</button>
+      <button onclick="document.querySelector('#fotos').scrollIntoView()">Ver fotos ✨</button>
+      <button onclick="document.querySelector('#jogar').scrollIntoView()">Quero jogar? 🎮</button>
+      <button id="rainBtn">Chuva de gatinhos 🐱</button>
     </div>
   </div>
 
@@ -1320,9 +1234,9 @@ h1{
         <p>Aceite o convite para uma aventura cheia de risada, Roblox e momentos especiais.</p>
 
         <div class="button-row">
-          <button class="btn-yes" id="yesBtn">Sim, bora jogar! 🎮</button>
-          <button class="btn-no" id="noBtn">Não 😾</button>
-          <button class="btn-num" id="quiditoBtn">num quidito 🐱</button>
+          <button id="yesBtn">Sim, bora jogar! 🎮</button>
+          <button id="noBtn">Não 😾</button>
+          <button id="quiditoBtn">num quidito 🐱</button>
         </div>
       </div>
     </div>
@@ -1362,7 +1276,7 @@ h1{
       <div class="recipe-bowl" id="recipeBowl">
         <div class="bowl-shine"></div>
         <div class="bowl-content" id="bowlContent">🥣</div>
-        <div class="spoon" id="spoon">🥄</div>
+        <div class="spoon">🥄</div>
       </div>
 
       <div class="oven" id="oven">
@@ -1374,9 +1288,7 @@ h1{
             <div class="oven-cake">🎂</div>
           </div>
           <div class="oven-knobs">
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span>
           </div>
         </div>
         <div class="oven-text">Assando...</div>
@@ -1385,11 +1297,9 @@ h1{
       <img src="bolo-pixel.gif" alt="bolo final" class="cake-final-gif" id="cakeFinalGif">
     </div>
 
-    <button class="mix-button" id="mixButton" onclick="mixRecipe()" disabled>
-      Misturar 🥄
-    </button>
+    <button class="mix-button" id="mixButton" onclick="mixRecipe()" disabled>Misturar 🥄</button>
 
-    <div class="recipe-list" id="recipeList">
+    <div class="recipe-list">
       <div class="recipe-step active">1. Quebre os ovos fofinhos 🥚</div>
       <div class="recipe-step">2. Coloque a farinha branca 🤍</div>
       <div class="recipe-step">3. Adicione leite rosa 🥛</div>
@@ -1403,7 +1313,7 @@ h1{
       <div class="recipe-step">11. Asse com amizade 💌</div>
     </div>
 
-    <div class="cake-buttons recipe-buttons">
+    <div class="recipe-buttons">
       <button onclick="addRecipeStep(0)">Ovos 🥚</button>
       <button onclick="addRecipeStep(1)">Farinha 🤍</button>
       <button onclick="addRecipeStep(2)">Leite 🥛</button>
@@ -1424,7 +1334,7 @@ h1{
 
     <p id="cakeMessage" class="cake-message"></p>
 
-    <button class="reset-cake" onclick="resetRecipeGame()">Recomeçar receita</button>
+    <button onclick="resetRecipeGame()">Recomeçar receita</button>
   </div>
 </section>
 
@@ -1454,11 +1364,9 @@ h1{
       <div class="chest-lock"></div>
     </div>
 
-    <div class="password-label">Digite a senha secreta</div>
-
     <div class="senha-area">
       <input type="text" class="senha-input" id="senhaInput" placeholder="senha">
-      <button class="pink-btn" id="openChestBtn">Abrir baú 🔒</button>
+      <button id="openChestBtn">Abrir baú 🔒</button>
     </div>
 
     <div class="status" id="statusText"></div>
@@ -1473,8 +1381,8 @@ h1{
       <p>Que seu dia seja tão incrível quanto o seu coração.</p>
 
       <div class="button-row" style="justify-content:center">
-        <button class="pink-btn" id="confettiBtn">🎉 Confete!</button>
-        <button class="glass-btn" id="catRainBtn">Chuva de gatinhos 🐱</button>
+        <button id="confettiBtn">🎉 Confete!</button>
+        <button id="catRainBtn">Chuva de gatinhos 🐱</button>
       </div>
     </div>
   </div>
@@ -1490,7 +1398,6 @@ h1{
 <audio id="quiditoAudio" src="num-quidito.mp3"></audio>
 <audio id="scrollAudio" src="scroll-miau.mp3"></audio>
 <audio id="treasureAudio" src="tesouro-robux.mp3"></audio>
-
 <audio id="ingredientClickAudio" src="click-ingrediente.mp3"></audio>
 <audio id="ingredientDropAudio" src="colocar-recipiente.mp3"></audio>
 <audio id="mixAudio" src="misturar.mp3"></audio>
@@ -1503,7 +1410,6 @@ const noAudio = document.getElementById("noAudio");
 const quiditoAudio = document.getElementById("quiditoAudio");
 const scrollAudio = document.getElementById("scrollAudio");
 const treasureAudio = document.getElementById("treasureAudio");
-
 const ingredientClickAudio = document.getElementById("ingredientClickAudio");
 const ingredientDropAudio = document.getElementById("ingredientDropAudio");
 const mixAudio = document.getElementById("mixAudio");
@@ -1645,7 +1551,7 @@ window.addEventListener("scroll",()=>{
   setTimeout(()=>scrollLock=false,1500);
 });
 
-/* RECEITA DO BOLO */
+/* RECEITA */
 const cakePassword = "dearwasabii";
 
 const recipeSteps = [
@@ -1696,9 +1602,7 @@ function addRecipeStep(index){
     return;
   }
 
-  setTimeout(()=>{
-    play(ingredientDropAudio);
-  },180);
+  setTimeout(()=>play(ingredientDropAudio),180);
 
   const step = recipeSteps[index];
 
@@ -1751,15 +1655,12 @@ function mixRecipe(){
 
   recipeBowl.classList.remove("need-mix");
   recipeBowl.classList.add("mixing");
-
   mixButton.disabled = true;
 
   setTimeout(()=>{
     recipeBowl.classList.remove("mixing");
-
     waitingMix = false;
     recipeStep++;
-
     setIngredientButtonsDisabled(false);
 
     if(recipeItems[recipeStep]){
@@ -1837,9 +1738,7 @@ function resetRecipeGame(){
   recipeBowl.classList.remove("mixing");
   recipeBowl.classList.remove("need-mix");
 
-  if(mixButton){
-    mixButton.disabled = true;
-  }
+  mixButton.disabled = true;
 
   buttons.forEach(button=>{
     button.disabled = false;
@@ -1849,10 +1748,7 @@ function resetRecipeGame(){
   recipeItems.forEach((item,index)=>{
     item.classList.remove("done");
     item.classList.remove("active");
-
-    if(index === 0){
-      item.classList.add("active");
-    }
+    if(index === 0) item.classList.add("active");
   });
 }
 </script>
